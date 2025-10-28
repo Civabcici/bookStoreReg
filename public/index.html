@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Мой проект</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="basket.html">Корзина</a>
+                <a href="book.html">Книги</a>
+                <div id="auth-buttons">
+                    <a href="login.html" class="btn btn-secondary">Вход</a>
+                    <a href="register.html" class="btn btn-primary">Регистрация</a>
+                </div>
+                <div id="user-menu" style="display: none;">
+                    <span id="user-name"></span>
+                    <a href="profile.html" class="btn btn-secondary">Личный кабинет</a>
+                    <button id="logout-btn" class="btn btn-primary">Выход</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h2>Добро пожаловать!</h2>
+            <p>Это главная страница вашего проекта.</p>
+            <div id="user-greeting" style="display: none;">
+                <p>Привет, <span id="greeting-name"></span>!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Мой проект. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверяем авторизацию при загрузке страницы
+        checkAuth().then(user => {
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('greeting-name').textContent = user.name;
+                document.getElementById('user-greeting').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
